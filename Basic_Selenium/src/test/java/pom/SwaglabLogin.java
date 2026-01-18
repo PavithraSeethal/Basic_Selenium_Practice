@@ -1,0 +1,35 @@
+package pom;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class SwaglabLogin {
+    
+	@FindBy(id="user-name")
+	private WebElement username;
+	
+	@FindBy(id="password")
+	private WebElement password;
+	
+	@FindBy(id="login-button")
+	private WebElement loginButton;
+	
+	public SwaglabLogin(WebDriver driver)
+	{
+		PageFactory.initElements(driver, this);
+	}
+	public void enterUsername(String un)
+	{
+		username.sendKeys(un);
+	}
+	public void enterPassword(String pwd)
+	{
+		password.sendKeys(pwd);
+	}
+	public void clickOnLoginButton()
+	{
+		loginButton.click();
+	}
+}
